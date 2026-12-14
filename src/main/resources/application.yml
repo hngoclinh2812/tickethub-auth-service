@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: tickethub-auth
+  profiles:
+    default: local
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: auth
+  flyway:
+    # Dữ liệu của auth nằm riêng trong schema "auth" (cùng RDS với order service)
+    schemas: auth
+    default-schema: auth
+  datasource:
+    hikari:
+      maximum-pool-size: 10
+  mvc:
+    problemdetails:
+      enabled: true
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+
+server:
+  port: 8081
+  shutdown: graceful
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+app:
+  jwt:
+    # Secret HS256 dùng chung với order service, tối thiểu 32 ký tự
+    secret: ${JWT_SECRET}
+    ttl: 1h
+  # Để trống: tự lấy từ EC2 metadata, không có thì dùng hostname
+  instance-id: ${INSTANCE_ID:}

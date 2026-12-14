@@ -1,0 +1,12 @@
+# Chạy trên laptop: dùng chung container Postgres với order service (docker-compose.yml
+# trong tickethub-service), dữ liệu nằm trong schema "auth".
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/tickethub
+    username: ticket
+    password: ticket
+
+app:
+  jwt:
+    # Chỉ dùng khi dev, phải giống order service. Trên AWS đặt JWT_SECRET từ SSM.
+    secret: ${JWT_SECRET:local-dev-secret-change-me-0123456789abcdef}

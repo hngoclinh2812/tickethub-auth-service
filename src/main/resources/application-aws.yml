@@ -1,0 +1,6 @@
+# Chạy trên EC2: cùng RDS với order service nhưng dùng DB user riêng, chỉ có quyền trên schema "auth".
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT:5432}/${DB_NAME:tickethub}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
